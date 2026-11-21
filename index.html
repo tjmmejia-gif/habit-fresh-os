@@ -1,5 +1,654 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HABIT FRESH OS</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080912;color:#eef2ff;font:16px Arial,sans-serif}main{max-width:680px;margin:auto;padding:16px}header{display:flex;align-items:center;gap:14px}header img{width:100px}h1{margin:0;font-size:25px;letter-spacing:3px}small{color:#acacc7}nav,.buttons,.cycles{display:flex;gap:8px;margin:14px 0}button{flex:1;background:#171829;border:1px solid #41415e;color:white;border-radius:10px;padding:14px 8px;font:inherit;cursor:pointer}button.active{border-color:#e32bff;background:#351545}button:disabled{opacity:.45;cursor:default}.panel{background:#101222;border:1px solid #383450;border-radius:18px;padding:18px;margin:12px 0}.clock{text-align:center;border-color:#00cfff;box-shadow:0 0 18px #00cfff25}.clock strong{display:block;font-size:clamp(48px,12vw,90px);font-variant-numeric:tabular-nums;color:#00e5ff;letter-spacing:4px}.ready{color:#aaff00}.supply{display:flex;justify-content:space-between;align-items:center}.supply b{font-size:38px;color:#d65cff}#start{background:linear-gradient(110deg,#7024b5,#075d94)}.assistant{display:flex;align-items:center;gap:12px}.assistant img{width:65px;border-radius:12px}footer{text-align:center;color:#a4a4bd;font-size:11px;letter-spacing:2px}.demo{color:#ffcc65;font-size:12px;margin-top:5px}[hidden]{display:none!important}
-</style></head><body><main><header><img src="habit-logo.png" alt="HABIT"><div><h1>FRESH OS</h1><small>SMART WASHER • ALPHA 0.1</small><div class="demo">DEMO • NOT CONNECTED</div></div></header><nav><button class="active" data-tab="home">Wash</button><button data-tab="supplies">Supplies</button><button data-tab="settings">Settings</button></nav><section id="home"><div class="panel clock" aria-live="polite"><span id="status" class="ready">READY</span><strong id="clock">01:00</strong><small id="cycleLabel">NORMAL WASH</small></div><div class="cycles"><button data-seconds="30">Quick<br><small>30 sec</small></button><button class="active" data-seconds="60">Normal<br><small>60 sec</small></button><button data-seconds="90">Heavy<br><small>90 sec</small></button></div><div class="panel supply"><div>SUDZ Detergent<br><small>Soft Lavender · Loads remaining</small></div><b id="loads">100</b></div><div class="buttons"><button id="start">▶ Start Wash</button><button id="cancel">■ Cancel</button></div></section><section id="supplies" hidden><div class="panel"><h2>SUDZ Detergent</h2><p><b id="supplyLoads">100</b> loads remaining</p><p>Fragrance: Soft Lavender</p><small>Rez a SUDZ bottle beside your washer and select Refill Washer.</small></div></section><section id="settings" hidden><div class="panel"><h2>Appliance information</h2><p>Model: FRESH Smart Washer</p><p>Interface: Alpha 0.1</p><p>Connection: Demo only</p><button id="reset">Reset demo</button></div></section><div class="panel assistant"><img src="habi.jpg" alt="Habi"><div><b>Habi</b><p id="message" style="margin:6px 0">Ready when you are!</p></div></div><footer>LIVE. PLAY. REPEAT.</footer></main><script>
-let duration=60,remaining=60,loads=100,state='READY',finish=0,cycle='Normal';const $=id=>document.getElementById(id);function render(){ $('status').textContent=state;$('status').style.color=state==='PAUSED'?'#ffd35c':state==='WASHING'?'#00e5ff':'#aaff00';$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');$('cycleLabel').textContent=cycle.toUpperCase()+' WASH';$('loads').textContent=$('supplyLoads').textContent=loads;$('start').textContent=state==='WASHING'?'Ⅱ Pause':state==='PAUSED'?'▶ Resume':'▶ Start Wash';$('start').disabled=loads===0&&state!=='WASHING'&&state!=='PAUSED';document.querySelectorAll('[data-seconds]').forEach(b=>{b.disabled=state==='WASHING'||state==='PAUSED';b.classList.toggle('active',Number(b.dataset.seconds)===duration)});$('message').textContent=({READY:loads?'Ready when you are!':'Please refill your detergent.',WASHING:'Your laundry is washing.',PAUSED:'Cycle paused. Resume when ready.',COMPLETE:'All clean! Your wash is complete.'})[state]}
-function tick(){if(state==='WASHING'){remaining=Math.max(0,Math.ceil((finish-Date.now())/1000));if(!remaining)state='COMPLETE';render()}}setInterval(tick,200);$('start').onclick=()=>{tick();if(state==='WASHING'){state='PAUSED'}else if(state==='PAUSED'){state='WASHING';finish=Date.now()+remaining*1000}else if(loads>0){loads--;remaining=duration;finish=Date.now()+remaining*1000;state='WASHING'}render()};$('cancel').onclick=()=>{state='READY';remaining=duration;render()};document.querySelectorAll('[data-seconds]').forEach(b=>b.onclick=()=>{duration=remaining=Number(b.dataset.seconds);cycle=({30:'Quick',60:'Normal',90:'Heavy'})[duration];state='READY';render()});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(t=>{t.classList.toggle('active',t===b);$(t.dataset.tab).hidden=t!==b})});$('reset').onclick=()=>{duration=remaining=60;loads=100;state='READY';cycle='Normal';render()};render();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HABIT FRESH OS</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080912;
+    color: #eef2ff;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 680px;
+    margin: auto;
+    padding: 16px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+header img {
+    width: 90px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+small {
+    color: #acacc7;
+}
+
+nav, .buttons, .cycles {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+button {
+    flex: 1;
+    background: #171829;
+    border: 1px solid #41415e;
+    color: white;
+    border-radius: 10px;
+    padding: 14px 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button.active {
+    border-color: #e32bff;
+    background: #351545;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.panel {
+    background: #101222;
+    border: 1px solid #383450;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0;
+}
+
+.clock {
+    text-align: center;
+    border-color: #00cfff;
+    box-shadow: 0 0 18px #00cfff25;
+}
+
+.clock strong {
+    display: block;
+    font-size: clamp(48px, 12vw, 90px);
+    font-variant-numeric: tabular-nums;
+    color: #00e5ff;
+    letter-spacing: 4px;
+}
+
+.supply {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.supply b {
+    font-size: 38px;
+    color: #d65cff;
+}
+
+#start {
+    background: linear-gradient(
+        110deg,
+        #7024b5,
+        #075d94
+    );
+}
+
+.assistant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.assistant img {
+    width: 65px;
+    border-radius: 12px;
+}
+
+.connection {
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 6px;
+    color: #ffcc65;
+}
+
+.notice {
+    font-size: 12px;
+    text-align: center;
+    color: #acacc7;
+}
+
+footer {
+    text-align: center;
+    color: #a4a4bd;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 18px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+    <img src="habit-logo.png" alt="HABIT">
+
+    <div>
+        <h1>FRESH OS</h1>
+
+        <small>
+            SMART WASHER • ALPHA 0.2
+        </small>
+
+        <div class="connection" id="connection">
+            CONNECTING...
+        </div>
+    </div>
+</header>
+
+<nav>
+
+    <button class="active" data-tab="home">
+        Wash
+    </button>
+
+    <button data-tab="supplies">
+        Supplies
+    </button>
+
+    <button data-tab="settings">
+        Settings
+    </button>
+
+</nav>
+
+<section id="home">
+
+    <div class="panel clock">
+
+        <span id="status">
+            CONNECTING
+        </span>
+
+        <strong id="clock">
+            --:--
+        </strong>
+
+        <small>
+            NORMAL WASH
+        </small>
+
+    </div>
+
+    <div class="cycles">
+
+        <button disabled>
+            Quick<br>
+            <small>Coming Soon</small>
+        </button>
+
+        <button class="active" disabled>
+            Normal<br>
+            <small>60 sec</small>
+        </button>
+
+        <button disabled>
+            Heavy<br>
+            <small>Coming Soon</small>
+        </button>
+
+    </div>
+
+    <div class="panel supply">
+
+        <div>
+
+            SUDZ Detergent
+
+            <br>
+
+            <small id="fragrance">
+                Connecting...
+            </small>
+
+            <br>
+
+            <small>
+                Loads remaining
+            </small>
+
+        </div>
+
+        <b id="loads">--</b>
+
+    </div>
+
+    <div class="buttons">
+
+        <button id="start" disabled>
+            Start Wash
+        </button>
+
+        <button id="cancel" disabled>
+            Cancel
+        </button>
+
+    </div>
+
+    <p class="notice">
+        Live display enabled.
+        Use physical appliance controls for now.
+    </p>
+
+</section>
+
+<section id="supplies" hidden>
+
+    <div class="panel">
+
+        <h2>SUDZ Detergent</h2>
+
+        <p>
+            <b id="supplyLoads">--</b>
+            loads remaining
+        </p>
+
+        <p>
+            Fragrance:
+            <span id="supplyFragrance">--</span>
+        </p>
+
+        <small>
+            Rez a SUDZ bottle beside your washer
+            and select Refill Washer.
+        </small>
+
+    </div>
+
+</section>
+
+<section id="settings" hidden>
+
+    <div class="panel">
+
+        <h2>Appliance Information</h2>
+
+        <p>Model: FRESH Smart Washer</p>
+
+        <p>Interface: Alpha 0.2</p>
+
+        <p>
+            Connection:
+            <span id="settingsConnection">
+                Connecting
+            </span>
+        </p>
+
+        <p>
+            Last Sync:
+            <span id="lastSync">--</span>
+        </p>
+
+        <button id="refresh">
+            Refresh Connection
+        </button>
+
+    </div>
+
+</section>
+
+<div class="panel assistant">
+
+    <img src="habi.jpg" alt="Habi">
+
+    <div>
+
+        <b>Habi</b>
+
+        <p id="message" style="margin:6px 0">
+            Connecting to your washing machine...
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    LIVE. PLAY. REPEAT.
+</footer>
+
+</main>
+
+<script>
+
+// =====================================================
+// HABIT FRESH OS
+// LIVE APPLIANCE INTERFACE - ALPHA 0.2
+// =====================================================
+
+const API =
+    "https://habit-fresh-api.tjmmejia.workers.dev";
+
+const params = new URLSearchParams(
+    window.location.hash.slice(1)
+);
+
+const applianceID = params.get("id");
+const readToken = params.get("token");
+
+const $ = id => document.getElementById(id);
+
+let washer = null;
+let fetching = false;
+let connected = false;
+
+// =====================================================
+// CONNECTION STATUS
+// =====================================================
+
+function setConnection(message, color) {
+
+    $("connection").textContent = message;
+    $("connection").style.color = color;
+
+    $("settingsConnection").textContent = message;
+}
+
+// =====================================================
+// COUNTDOWN
+// =====================================================
+
+function formatTime(seconds) {
+
+    seconds = Math.max(0, Math.floor(seconds));
+
+    const minutes = Math.floor(seconds / 60);
+
+    const remaining = seconds % 60;
+
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remaining).padStart(2, "0");
+}
+
+function updateClock() {
+
+    if (!washer || !connected) return;
+
+    let remaining = washer.remaining;
+
+    if (washer.status === "WASHING") {
+
+        remaining = Math.max(
+            0,
+            Math.min(
+                washer.duration,
+                washer.finish_time -
+                Math.floor(Date.now() / 1000)
+            )
+        );
+    }
+
+    $("clock").textContent =
+        formatTime(remaining);
+}
+
+// =====================================================
+// RENDER APPLIANCE INFORMATION
+// =====================================================
+
+function render() {
+
+    if (!washer) return;
+
+    connected = washer.online;
+
+    if (connected) {
+
+        setConnection(
+            "● APPLIANCE ONLINE",
+            "#70ff9d"
+        );
+
+    } else {
+
+        setConnection(
+            "● APPLIANCE OFFLINE",
+            "#ff6565"
+        );
+    }
+
+    $("status").textContent =
+        washer.status;
+
+    $("loads").textContent =
+        washer.detergent;
+
+    $("supplyLoads").textContent =
+        washer.detergent;
+
+    $("fragrance").textContent =
+        washer.fragrance;
+
+    $("supplyFragrance").textContent =
+        washer.fragrance;
+
+    $("lastSync").textContent =
+        new Date(washer.updated)
+            .toLocaleTimeString();
+
+    const colors = {
+        READY: "#aaff00",
+        WASHING: "#00e5ff",
+        PAUSED: "#ffd35c",
+        COMPLETE: "#70ff9d"
+    };
+
+    $("status").style.color =
+        colors[washer.status] || "#ffffff";
+
+    if (washer.detergent === 0) {
+
+        $("loads").style.color = "#ff6565";
+
+    } else if (washer.detergent <= 5) {
+
+        $("loads").style.color = "#ffd35c";
+
+    } else {
+
+        $("loads").style.color = "#d65cff";
+    }
+
+    if (washer.status === "WASHING") {
+
+        $("start").textContent = "Pause";
+
+        $("message").textContent =
+            "Your laundry is washing!";
+
+    } else if (washer.status === "PAUSED") {
+
+        $("start").textContent = "Resume";
+
+        $("message").textContent =
+            "Your wash cycle is paused.";
+
+    } else if (washer.status === "COMPLETE") {
+
+        $("start").textContent = "Start Wash";
+
+        $("message").textContent =
+            "All clean! Your wash is complete.";
+
+    } else {
+
+        $("start").textContent = "Start Wash";
+
+        $("message").textContent =
+            washer.detergent > 0
+            ? "Ready when you are!"
+            : "Time to refill your SUDZ detergent.";
+    }
+
+    if (!connected) {
+
+        $("clock").textContent = "--:--";
+
+        $("message").textContent =
+            "Your appliance is offline. Waiting for connection.";
+
+    } else {
+
+        updateClock();
+    }
+}
+
+// =====================================================
+// FETCH LIVE WASHER DATA
+// =====================================================
+
+async function sync() {
+
+    if (!applianceID || !readToken) {
+
+        setConnection(
+            "● AWAITING APPLIANCE",
+            "#ffd35c"
+        );
+
+        $("status").textContent =
+            "NOT CONNECTED";
+
+        $("message").textContent =
+            "Open FRESH OS from your washing machine.";
+
+        return;
+    }
+
+    if (fetching) return;
+
+    fetching = true;
+
+    try {
+
+        const response = await fetch(
+
+            API + "/status?id=" +
+            encodeURIComponent(applianceID),
+
+            {
+                headers: {
+                    "Authorization":
+                        "Bearer " + readToken
+                },
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Connection failed"
+            );
+        }
+
+        washer = await response.json();
+
+        if (!washer.success) {
+
+            throw new Error(
+                "Invalid appliance response"
+            );
+        }
+
+        render();
+
+    } catch (error) {
+
+        connected = false;
+
+        setConnection(
+            "● RECONNECTING",
+            "#ff6565"
+        );
+
+        $("clock").textContent = "--:--";
+
+        $("message").textContent =
+            "Waiting for your appliance to reconnect.";
+
+    } finally {
+
+        fetching = false;
+    }
+}
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+
+document.querySelectorAll(
+    "[data-tab]"
+).forEach(button => {
+
+    button.onclick = () => {
+
+        document.querySelectorAll(
+            "[data-tab]"
+        ).forEach(tab => {
+
+            tab.classList.toggle(
+                "active",
+                tab === button
+            );
+
+            $(tab.dataset.tab).hidden =
+                tab !== button;
+        });
+    };
+});
+
+$("refresh").onclick = sync;
+
+// =====================================================
+// START LIVE SYNCHRONIZATION
+// =====================================================
+
+sync();
+
+setInterval(sync, 5000);
+
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
