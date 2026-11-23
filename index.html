@@ -4,14 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>HABIT FRESH OS</title>
 
 <style>
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -32,9 +28,7 @@ header {
     gap: 14px;
 }
 
-header img {
-    width: 90px;
-}
+header img { width: 90px; }
 
 h1 {
     margin: 0;
@@ -42,9 +36,7 @@ h1 {
     letter-spacing: 3px;
 }
 
-small {
-    color: #acacc7;
-}
+small { color: #acacc7; }
 
 nav, .buttons, .cycles {
     display: flex;
@@ -108,9 +100,7 @@ button:disabled {
 
 #start {
     background: linear-gradient(
-        110deg,
-        #7024b5,
-        #075d94
+        110deg, #7024b5, #075d94
     );
 }
 
@@ -146,27 +136,18 @@ footer {
     margin-top: 18px;
 }
 
-[hidden] {
-    display: none !important;
-}
-
+[hidden] { display: none !important; }
 </style>
 </head>
 
 <body>
-
 <main>
 
 <header>
     <img src="habit-logo.png" alt="HABIT">
-
     <div>
         <h1>FRESH OS</h1>
-
-        <small>
-            SMART WASHER • ALPHA 0.3
-        </small>
-
+        <small>SMART WASHER • ALPHA 0.4</small>
         <div class="connection" id="connection">
             CONNECTING...
         </div>
@@ -174,189 +155,114 @@ footer {
 </header>
 
 <nav>
-
-    <button class="active" data-tab="home">
-        Wash
-    </button>
-
-    <button data-tab="supplies">
-        Supplies
-    </button>
-
-    <button data-tab="settings">
-        Settings
-    </button>
-
+    <button class="active" data-tab="home">Wash</button>
+    <button data-tab="supplies">Supplies</button>
+    <button data-tab="settings">Settings</button>
 </nav>
 
 <section id="home">
-
     <div class="panel clock">
-
-        <span id="status">
-            CONNECTING
-        </span>
-
-        <strong id="clock">
-            --:--
-        </strong>
-
-        <small>
-            NORMAL WASH
-        </small>
-
+        <span id="status">CONNECTING</span>
+        <strong id="clock">--:--</strong>
+        <small>NORMAL WASH</small>
     </div>
 
     <div class="cycles">
-
         <button disabled>
-            Quick<br>
-            <small>Coming Soon</small>
+            Quick<br><small>Coming Soon</small>
         </button>
-
         <button class="active" disabled>
-            Normal<br>
-            <small>60 sec</small>
+            Normal<br><small>60 sec</small>
         </button>
-
         <button disabled>
-            Heavy<br>
-            <small>Coming Soon</small>
+            Heavy<br><small>Coming Soon</small>
         </button>
-
     </div>
 
     <div class="panel supply">
-
         <div>
-
-            SUDZ Detergent
-
-            <br>
-
-            <small id="fragrance">
-                Connecting...
-            </small>
-
-            <br>
-
-            <small>
-                Loads remaining
-            </small>
-
+            SUDZ Detergent<br>
+            <small id="fragrance">Connecting...</small><br>
+            <small>Loads remaining</small>
         </div>
-
         <b id="loads">--</b>
-
     </div>
 
     <div class="buttons">
-
-        <button id="start" disabled>
-            Start Wash
-        </button>
-
-        <button id="cancel" disabled>
-            Cancel
-        </button>
-
+        <button id="start" disabled>Start Wash</button>
+        <button id="cancel" disabled>Cancel</button>
     </div>
 
-    <p class="notice" id="commandNotice" aria-live="polite">
+    <p class="notice" id="commandNotice"
+       aria-live="polite">
         Connecting touchscreen controls...
     </p>
-
 </section>
 
 <section id="supplies" hidden>
-
     <div class="panel">
-
         <h2>SUDZ Detergent</h2>
-
         <p>
             <b id="supplyLoads">--</b>
             loads remaining
         </p>
-
         <p>
             Fragrance:
             <span id="supplyFragrance">--</span>
         </p>
-
         <small>
             Rez a SUDZ bottle beside your washer
             and select Refill Washer.
         </small>
-
     </div>
-
 </section>
 
 <section id="settings" hidden>
-
     <div class="panel">
-
         <h2>Appliance Information</h2>
-
         <p>Model: FRESH Smart Washer</p>
-
-        <p>Interface: Alpha 0.3</p>
-
+        <p>Interface: Alpha 0.4</p>
         <p>
             Connection:
             <span id="settingsConnection">
                 Connecting
             </span>
         </p>
-
         <p>
             Last Sync:
             <span id="lastSync">--</span>
         </p>
-
         <button id="refresh">
             Refresh Connection
         </button>
-
     </div>
-
 </section>
 
 <div class="panel assistant">
-
     <img src="habi.jpg" alt="Habi">
-
     <div>
-
         <b>Habi</b>
-
         <p id="message" style="margin:6px 0">
             Connecting to your washing machine...
         </p>
-
     </div>
-
 </div>
 
-<footer>
-    LIVE. PLAY. REPEAT.
-</footer>
-
+<footer>LIVE. PLAY. REPEAT.</footer>
 </main>
 
 <script>
-
 // =====================================================
-// HABIT FRESH OS
-// INTERACTIVE TOUCHSCREEN - ALPHA 0.3
+// [HABIT] FRESH OS
+// INTERACTIVE TOUCHSCREEN - ALPHA 0.4
 //
-// Automatic Appliance Connection
-// Live Washer Synchronization
-// Start / Pause / Resume / Cancel
-// Command Confirmation
-// Duplicate Click Protection
-// Live Detergent Information
+// Immediate PAUSE countdown freeze
+// Confirmed washer-state reconciliation
+// START / PAUSE / RESUME / CANCEL
+// Pending command protection
+// Automatic recovery from failed commands
+// Live SUDZ supply information
+// Existing Cloudflare API compatibility
 // =====================================================
 
 const API =
@@ -372,35 +278,169 @@ const controlToken = params.get("control");
 
 const $ = id => document.getElementById(id);
 
+const POLL_INTERVAL = 5000;
+
 let washer = null;
 let fetching = false;
 let connected = false;
 let sending = false;
+
 let pending = null;
 let notice = "";
 let uncertainUntil = 0;
 
+// Temporary visual countdown override.
+// This NEVER changes the actual washer state.
+let frozenSeconds = null;
+let freezeReason = "";
+
 // =====================================================
-// TOUCHSCREEN BUTTON MANAGEMENT
+// HELPERS
+// =====================================================
+
+function formatTime(seconds) {
+    seconds = Math.max(
+        0,
+        Math.floor(Number(seconds) || 0)
+    );
+
+    const minutes = Math.floor(seconds / 60);
+    const remainder = seconds % 60;
+
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainder).padStart(2, "0");
+}
+
+function setConnection(message, color) {
+    $("connection").textContent = message;
+    $("connection").style.color = color;
+    $("settingsConnection").textContent = message;
+}
+
+function expectedStatus(action) {
+    if (action === "START") return "WASHING";
+    if (action === "PAUSE") return "PAUSED";
+    if (action === "RESUME") return "WASHING";
+    if (action === "CANCEL") return "READY";
+    return "";
+}
+
+function liveRemaining() {
+    if (!washer) return 0;
+
+    if (washer.status !== "WASHING") {
+        return Number(washer.remaining) || 0;
+    }
+
+    return Math.max(
+        0,
+        Math.min(
+            Number(washer.duration) || 60,
+            Number(washer.finish_time) -
+                Math.floor(Date.now() / 1000)
+        )
+    );
+}
+
+// =====================================================
+// OPTIMISTIC DISPLAY FREEZE
+// =====================================================
+
+function freezeForCommand(action) {
+    if (action === "PAUSE") {
+        // Freeze at the moment the button is pressed.
+        frozenSeconds = liveRemaining();
+        freezeReason = "PAUSE";
+
+        $("clock").textContent =
+            formatTime(frozenSeconds);
+
+        $("status").textContent = "PAUSING";
+        $("message").textContent =
+            "Pausing your wash cycle...";
+
+    } else if (action === "RESUME") {
+        frozenSeconds =
+            Number(washer.remaining) || 0;
+
+        freezeReason = "RESUME";
+
+        $("clock").textContent =
+            formatTime(frozenSeconds);
+
+        $("status").textContent = "RESUMING";
+        $("message").textContent =
+            "Resuming your wash cycle...";
+
+    } else if (action === "START") {
+        frozenSeconds =
+            Number(washer.duration) || 60;
+
+        freezeReason = "START";
+
+        $("clock").textContent =
+            formatTime(frozenSeconds);
+
+        $("status").textContent = "STARTING";
+        $("message").textContent =
+            "Starting your wash cycle...";
+
+    } else if (action === "CANCEL") {
+        frozenSeconds = liveRemaining();
+        freezeReason = "CANCEL";
+
+        $("status").textContent = "CANCELLING";
+        $("message").textContent =
+            "Cancelling your wash cycle...";
+    }
+}
+
+function releaseFreeze() {
+    frozenSeconds = null;
+    freezeReason = "";
+}
+
+// =====================================================
+// COUNTDOWN
+// =====================================================
+
+function updateClock() {
+    if (!washer || !connected) return;
+
+    // While a command is awaiting confirmation,
+    // never continue the old countdown.
+    if (frozenSeconds !== null) {
+        $("clock").textContent =
+            formatTime(frozenSeconds);
+        return;
+    }
+
+    $("clock").textContent =
+        formatTime(liveRemaining());
+}
+
+// =====================================================
+// BUTTON CONTROLS
 // =====================================================
 
 function controls() {
+    const cloudPending =
+        washer &&
+        washer.command &&
+        washer.command.status === "PENDING" &&
+        Number(washer.command.expires_at) > Date.now();
 
     const busy =
         sending ||
         pending !== null ||
         Date.now() < uncertainUntil ||
-        (
-            washer &&
-            washer.command &&
-            washer.command.status === "PENDING" &&
-            Number(washer.command.expires_at) > Date.now()
-        );
+        cloudPending;
 
     const enabled =
         connected &&
         washer &&
-        controlToken &&
+        Boolean(controlToken) &&
         washer.controls_enabled &&
         !busy;
 
@@ -420,91 +460,88 @@ function controls() {
         enabled &&
         (
             running ||
-            (
-                ready &&
-                washer.detergent > 0
-            )
+            (ready && Number(washer.detergent) > 0)
         )
     );
 
-    $("cancel").disabled = !(
-        enabled && running
-    );
+    $("cancel").disabled = !(enabled && running);
 
     $("commandNotice").textContent =
         !connected
         ? "Waiting for appliance connection."
-
         : !controlToken || !washer.controls_enabled
         ? "Touchscreen controls unavailable. Use physical controls."
-
         : busy
         ? "Waiting for washer confirmation..."
-
         : notice || "Touchscreen controls ready.";
 }
 
 // =====================================================
-// CHECK COMMAND CONFIRMATION
+// COMMAND CONFIRMATION
 // =====================================================
 
 function checkCommand() {
+    if (!pending || !washer) return;
 
-    if (!pending) return;
-
-    const c = washer.command;
+    const command = washer.command;
 
     if (
-        c &&
-        c.command_id === pending.id &&
-        [
-            "EXECUTED",
-            "REJECTED",
-            "EXPIRED"
-        ].includes(c.status)
+        command &&
+        command.command_id === pending.id &&
+        ["EXECUTED", "REJECTED", "EXPIRED"].includes(
+            command.status
+        )
     ) {
+        const action = pending.action;
+        const expected = expectedStatus(action);
 
+        if (command.status === "EXECUTED") {
+            // ACK may reach Cloudflare before the
+            // latest washer status upload.
+            // Keep the display frozen until status
+            // agrees with the completed command.
+            if (washer.status === expected) {
+                notice =
+                    action + " confirmed by washer.";
+
+                pending = null;
+                releaseFreeze();
+                uncertainUntil = 0;
+            } else {
+                notice =
+                    "Command executed. Updating display...";
+            }
+
+        } else {
+            notice =
+                action + " " +
+                command.status.toLowerCase() +
+                ". " +
+                (command.message || "");
+
+            pending = null;
+            releaseFreeze();
+
+            uncertainUntil = Date.now() + 5000;
+        }
+
+    } else if (Date.now() > pending.deadline) {
         notice =
-            c.status === "EXECUTED"
-
-            ? pending.action +
-              " confirmed by washer."
-
-            : pending.action +
-              " " +
-              c.status.toLowerCase() +
-              ". " +
-              (c.message || "");
+            "Confirmation delayed. Check the washer " +
+            "before sending another command.";
 
         pending = null;
+        releaseFreeze();
 
-        // Allow another status poll to reflect
-        // the confirmed washer state.
-
-        uncertainUntil =
-            Date.now() + 5000;
-
-    } else if (
-        Date.now() > pending.deadline
-    ) {
-
-        notice =
-            "No confirmation received. " +
-            "Check the physical washer before retrying.";
-
-        pending = null;
-
-        uncertainUntil =
-            Date.now() + 5000;
+        uncertainUntil = Date.now() + 10000;
     }
 }
 
 // =====================================================
-// SEND TOUCHSCREEN COMMAND
+// SEND COMMAND
 // =====================================================
 
 async function sendCommand(action) {
-
     if (
         sending ||
         pending ||
@@ -513,14 +550,14 @@ async function sendCommand(action) {
         Date.now() < uncertainUntil
     ) return;
 
+    // Immediately freeze the countdown.
+    freezeForCommand(action);
+
     sending = true;
-
     notice = "";
-
     controls();
 
-    const controller =
-        new AbortController();
+    const controller = new AbortController();
 
     const timeout = setTimeout(
         () => controller.abort(),
@@ -528,199 +565,112 @@ async function sendCommand(action) {
     );
 
     try {
-
         const response = await fetch(
-
             API + "/command",
-
             {
                 method: "POST",
-
                 headers: {
-
                     "Content-Type":
                         "application/json",
-
                     "Authorization":
                         "Bearer " + controlToken
                 },
-
                 body: JSON.stringify({
-
                     appliance_id: applianceID,
-
                     action: action
                 }),
-
                 signal: controller.signal
             }
         );
 
-        const data =
-            await response.json();
+        const data = await response.json();
 
         if (
             response.status !== 202 ||
             !data.success ||
             !data.command_id
         ) {
-
             notice =
                 data.message ||
-                "Command not accepted. Check the washer.";
+                data.error ||
+                "Command not accepted.";
+
+            releaseFreeze();
 
             uncertainUntil =
                 Date.now() +
-                (
-                    response.status >= 500
+                (response.status >= 500
                     ? 35000
-                    : 5000
-                );
+                    : 5000);
 
         } else {
-
             pending = {
-
                 id: data.command_id,
-
                 action: action,
-
                 deadline:
-                    (
-                        Number(data.expires_at) ||
-                        Date.now() + 30000
-                    ) + 15000
+                    (Number(data.expires_at) ||
+                     Date.now() + 30000) + 15000
             };
         }
 
     } catch (error) {
-
         notice =
-            "Delivery uncertain. " +
-            "Check the washer before retrying.";
+            "Delivery uncertain. Check the washer " +
+            "before retrying.";
 
-        uncertainUntil =
-            Date.now() + 35000;
+        releaseFreeze();
+        uncertainUntil = Date.now() + 35000;
 
     } finally {
-
         clearTimeout(timeout);
-
         sending = false;
 
         controls();
-
         sync();
     }
 }
 
 // =====================================================
-// CONNECTION STATUS
-// =====================================================
-
-function setConnection(message, color) {
-
-    $("connection").textContent =
-        message;
-
-    $("connection").style.color =
-        color;
-
-    $("settingsConnection").textContent =
-        message;
-}
-
-// =====================================================
-// COUNTDOWN FORMAT
-// =====================================================
-
-function formatTime(seconds) {
-
-    seconds = Math.max(
-        0,
-        Math.floor(seconds)
-    );
-
-    const minutes =
-        Math.floor(seconds / 60);
-
-    const remaining =
-        seconds % 60;
-
-    return String(minutes).padStart(2, "0") +
-        ":" +
-        String(remaining).padStart(2, "0");
-}
-
-// =====================================================
-// LIVE COUNTDOWN
-// =====================================================
-
-function updateClock() {
-
-    if (!washer || !connected)
-        return;
-
-    let remaining =
-        washer.remaining;
-
-    if (washer.status === "WASHING") {
-
-        remaining = Math.max(
-
-            0,
-
-            Math.min(
-
-                washer.duration,
-
-                washer.finish_time -
-                Math.floor(Date.now() / 1000)
-            )
-        );
-    }
-
-    $("clock").textContent =
-        formatTime(remaining);
-}
-
-// =====================================================
-// RENDER APPLIANCE INFORMATION
+// RENDER
 // =====================================================
 
 function render() {
-
     if (!washer) return;
 
-    connected = washer.online;
-
-    // Connection indicator.
+    connected = Boolean(washer.online);
 
     if (connected) {
-
         setConnection(
             "● APPLIANCE ONLINE",
             "#70ff9d"
         );
-
     } else {
-
         setConnection(
             "● APPLIANCE OFFLINE",
             "#ff6565"
         );
     }
 
-    // Washer information.
+    // Reconcile pending command before updating
+    // the countdown and visible status.
+    checkCommand();
 
-    $("status").textContent =
-        washer.status;
+    const isWaiting =
+        frozenSeconds !== null &&
+        (sending || pending !== null);
 
-    $("loads").textContent =
-        washer.detergent;
+    if (!isWaiting) {
+        $("status").textContent = washer.status;
+    } else {
+        $("status").textContent =
+            freezeReason === "PAUSE" ? "PAUSING" :
+            freezeReason === "RESUME" ? "RESUMING" :
+            freezeReason === "START" ? "STARTING" :
+            "CANCELLING";
+    }
 
-    $("supplyLoads").textContent =
-        washer.detergent;
+    $("loads").textContent = washer.detergent;
+    $("supplyLoads").textContent = washer.detergent;
 
     $("fragrance").textContent =
         washer.fragrance;
@@ -729,128 +679,88 @@ function render() {
         washer.fragrance;
 
     $("lastSync").textContent =
-        new Date(washer.updated)
-            .toLocaleTimeString();
-
-    // Status colors.
+        new Date(washer.updated).toLocaleTimeString();
 
     const colors = {
-
         READY: "#aaff00",
-
         WASHING: "#00e5ff",
-
         PAUSED: "#ffd35c",
-
-        COMPLETE: "#70ff9d"
+        COMPLETE: "#70ff9d",
+        PAUSING: "#ffd35c",
+        RESUMING: "#00e5ff",
+        STARTING: "#00e5ff",
+        CANCELLING: "#ffd35c"
     };
 
     $("status").style.color =
-        colors[washer.status] ||
-        "#ffffff";
+        colors[$("status").textContent] || "#ffffff";
 
-    // Detergent supply colors.
-
-    if (washer.detergent === 0) {
-
-        $("loads").style.color =
-            "#ff6565";
-
-    } else if (washer.detergent <= 5) {
-
-        $("loads").style.color =
-            "#ffd35c";
-
+    if (Number(washer.detergent) === 0) {
+        $("loads").style.color = "#ff6565";
+    } else if (Number(washer.detergent) <= 5) {
+        $("loads").style.color = "#ffd35c";
     } else {
-
-        $("loads").style.color =
-            "#d65cff";
+        $("loads").style.color = "#d65cff";
     }
 
-    // Dynamic Start / Pause / Resume button.
-
     if (washer.status === "WASHING") {
+        $("start").textContent = "Pause";
+    } else if (washer.status === "PAUSED") {
+        $("start").textContent = "Resume";
+    } else {
+        $("start").textContent = "Start Wash";
+    }
 
-        $("start").textContent =
-            "Pause";
+    if (isWaiting) {
+        $("message").textContent =
+            "Waiting for your washer to confirm...";
 
+    } else if (washer.status === "WASHING") {
         $("message").textContent =
             "Your laundry is washing!";
 
     } else if (washer.status === "PAUSED") {
-
-        $("start").textContent =
-            "Resume";
-
         $("message").textContent =
             "Your wash cycle is paused.";
 
-    } else if (
-        washer.status === "COMPLETE"
-    ) {
-
-        $("start").textContent =
-            "Start Wash";
-
+    } else if (washer.status === "COMPLETE") {
         $("message").textContent =
             "All clean! Your wash is complete.";
 
     } else {
-
-        $("start").textContent =
-            "Start Wash";
-
         $("message").textContent =
-
-            washer.detergent > 0
-
+            Number(washer.detergent) > 0
             ? "Ready when you are!"
-
             : "Time to refill your SUDZ detergent.";
     }
 
-    // Offline handling.
-
     if (!connected) {
-
-        $("clock").textContent =
-            "--:--";
-
+        $("clock").textContent = "--:--";
         $("message").textContent =
-            "Your appliance is offline. " +
-            "Waiting for connection.";
-
+            "Your appliance is offline. Waiting for connection.";
     } else {
-
         updateClock();
     }
-
-    checkCommand();
 
     controls();
 }
 
 // =====================================================
-// FETCH LIVE WASHER DATA
+// CLOUD STATUS
 // =====================================================
 
 async function sync() {
-
     if (!applianceID || !readToken) {
-
         setConnection(
             "● AWAITING APPLIANCE",
             "#ffd35c"
         );
 
-        $("status").textContent =
-            "NOT CONNECTED";
-
+        $("status").textContent = "NOT CONNECTED";
         $("message").textContent =
             "Open FRESH OS from your washing machine.";
 
         controls();
-
         return;
     }
 
@@ -859,44 +769,32 @@ async function sync() {
     fetching = true;
 
     try {
-
         const response = await fetch(
-
             API + "/status?id=" +
             encodeURIComponent(applianceID),
-
             {
                 headers: {
-
                     "Authorization":
                         "Bearer " + readToken
                 },
-
                 cache: "no-store"
             }
         );
 
         if (!response.ok) {
-
-            throw new Error(
-                "Connection failed"
-            );
+            throw new Error("Connection failed");
         }
 
-        washer =
-            await response.json();
+        const data = await response.json();
 
-        if (!washer.success) {
-
-            throw new Error(
-                "Invalid appliance response"
-            );
+        if (!data.success) {
+            throw new Error("Invalid appliance response");
         }
 
+        washer = data;
         render();
 
     } catch (error) {
-
         connected = false;
 
         setConnection(
@@ -904,8 +802,11 @@ async function sync() {
             "#ff6565"
         );
 
-        $("clock").textContent =
-            "--:--";
+        // Keep the frozen value visible while
+        // command confirmation is pending.
+        if (frozenSeconds === null) {
+            $("clock").textContent = "--:--";
+        }
 
         $("message").textContent =
             "Waiting for your appliance to reconnect.";
@@ -913,81 +814,51 @@ async function sync() {
         controls();
 
     } finally {
-
         fetching = false;
     }
 }
 
 // =====================================================
-// NAVIGATION TABS
+// NAVIGATION
 // =====================================================
 
-document.querySelectorAll(
+document.querySelectorAll("[data-tab]")
+    .forEach(button => {
+        button.onclick = () => {
+            document.querySelectorAll("[data-tab]")
+                .forEach(tab => {
+                    tab.classList.toggle(
+                        "active",
+                        tab === button
+                    );
 
-    "[data-tab]"
-
-).forEach(button => {
-
-    button.onclick = () => {
-
-        document.querySelectorAll(
-
-            "[data-tab]"
-
-        ).forEach(tab => {
-
-            tab.classList.toggle(
-
-                "active",
-
-                tab === button
-            );
-
-            $(tab.dataset.tab).hidden =
-                tab !== button;
-        });
-    };
-});
+                    $(tab.dataset.tab).hidden =
+                        tab !== button;
+                });
+        };
+    });
 
 // =====================================================
-// REFRESH CONNECTION BUTTON
+// BUTTON EVENTS
 // =====================================================
 
 $("refresh").onclick = sync;
 
-// =====================================================
-// START / PAUSE / RESUME BUTTON
-// =====================================================
-
 $("start").onclick = () => {
+    if ($("start").disabled || !washer) return;
 
-    if (
-        $("start").disabled ||
-        !washer
-    ) return;
-
-    sendCommand(
-
+    const action =
         washer.status === "WASHING"
-
         ? "PAUSE"
-
         : washer.status === "PAUSED"
-
         ? "RESUME"
+        : "START";
 
-        : "START"
-    );
+    sendCommand(action);
 };
 
-// =====================================================
-// CANCEL BUTTON
-// =====================================================
-
 $("cancel").onclick = () => {
-
     if (!$("cancel").disabled) {
-
         sendCommand("CANCEL");
     }
 };
@@ -998,22 +869,21 @@ $("cancel").onclick = () => {
 
 sync();
 
-// Synchronize with Cloudflare every 5 seconds.
+// Cloudflare status refresh every 5 seconds.
+setInterval(sync, POLL_INTERVAL);
 
-setInterval(sync, 5000);
-
-// Refresh countdown and button availability
-// every second.
-
+// Local visual countdown refresh.
+// This does NOT call Cloudflare.
 setInterval(() => {
+    if (pending && Date.now() > pending.deadline) {
+        checkCommand();
+        render();
+    }
 
     updateClock();
-
     controls();
-
 }, 1000);
 
 </script>
-
 </body>
 </html>
