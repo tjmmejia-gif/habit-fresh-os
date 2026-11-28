@@ -7,7 +7,9 @@
 <title>HABIT FRESH OS</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -28,7 +30,9 @@ header {
     gap: 14px;
 }
 
-header img { width: 90px; }
+header img {
+    width: 90px;
+}
 
 h1 {
     margin: 0;
@@ -36,12 +40,17 @@ h1 {
     letter-spacing: 3px;
 }
 
-small { color: #acacc7; }
+small {
+    color: #acacc7;
+}
 
-nav, .buttons, .cycles {
+nav,
+.buttons,
+.cycles,
+.modes {
     display: flex;
     gap: 8px;
-    margin: 14px 0;
+    margin: 12px 0;
 }
 
 button {
@@ -50,7 +59,7 @@ button {
     border: 1px solid #41415e;
     color: white;
     border-radius: 10px;
-    padding: 14px 8px;
+    padding: 13px 8px;
     font: inherit;
     cursor: pointer;
 }
@@ -58,6 +67,7 @@ button {
 button.active {
     border-color: #e32bff;
     background: #351545;
+    box-shadow: 0 0 12px #e32bff30;
 }
 
 button:disabled {
@@ -65,17 +75,31 @@ button:disabled {
     cursor: default;
 }
 
-.cycles button.active {
-    border-color: #e32bff;
-    background: #351545;
-    box-shadow: 0 0 12px #e32bff30;
+.modes button {
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.mode-icon {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 6px;
+    color: #00e5ff;
+}
+
+.section-label {
+    color: #acacc7;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 14px;
 }
 
 .panel {
     background: #101222;
     border: 1px solid #383450;
     border-radius: 18px;
-    padding: 18px;
+    padding: 16px;
     margin: 12px 0;
 }
 
@@ -93,6 +117,89 @@ button:disabled {
     letter-spacing: 4px;
 }
 
+#status {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#cycleLabel {
+    letter-spacing: 1px;
+}
+
+.progress-track {
+    height: 5px;
+    background: #25263b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 14px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg, #b62aff, #00e5ff
+    );
+    transition: width 0.4s linear;
+}
+
+.stage-row {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.stage {
+    flex: 1;
+    text-align: center;
+    background: #101222;
+    border: 1px solid #383450;
+    border-radius: 10px;
+    padding: 10px 5px;
+}
+
+.stage.active {
+    border-color: #00e5ff;
+    background: #102d3b;
+    box-shadow: 0 0 10px #00e5ff30;
+}
+
+.stage.done {
+    border-color: #70ff9d;
+    background: #142b25;
+}
+
+.stage.paused {
+    border-color: #ffd35c;
+    background: #30291b;
+}
+
+.stage-name {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.stage-time {
+    font-size: 11px;
+    color: #acacc7;
+}
+
+.stage.active .stage-time {
+    color: #00e5ff;
+}
+
+.stage.done .stage-time {
+    color: #70ff9d;
+}
+
+.stage.paused .stage-time {
+    color: #ffd35c;
+}
+
 .supply {
     display: flex;
     justify-content: space-between;
@@ -102,6 +209,13 @@ button:disabled {
 .supply b {
     font-size: 38px;
     color: #d65cff;
+}
+
+#detergentRequirement {
+    display: block;
+    font-size: 11px;
+    color: #acacc7;
+    margin-top: 5px;
 }
 
 #start {
@@ -121,6 +235,11 @@ button:disabled {
     border-radius: 12px;
 }
 
+.assistant p {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
 .connection {
     font-size: 11px;
     font-weight: bold;
@@ -132,6 +251,14 @@ button:disabled {
     font-size: 12px;
     text-align: center;
     color: #acacc7;
+    line-height: 1.5;
+}
+
+.delay-notice {
+    font-size: 10px;
+    text-align: center;
+    color: #8b8ba8;
+    line-height: 1.5;
 }
 
 footer {
@@ -139,10 +266,35 @@ footer {
     color: #a4a4bd;
     font-size: 11px;
     letter-spacing: 2px;
-    margin-top: 18px;
+    margin-top: 16px;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 400px) {
+
+    main {
+        padding: 10px;
+    }
+
+    header img {
+        width: 70px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .modes button {
+        font-size: 12px;
+    }
+
+    button {
+        padding: 11px 5px;
+    }
+}
 </style>
 </head>
 
@@ -150,22 +302,27 @@ footer {
 <main>
 
 <header>
+
     <img src="habit-logo.png" alt="HABIT">
 
     <div>
+
         <h1>FRESH OS</h1>
 
-        <small>SMART WASHER • ALPHA 0.5</small>
+        <small>SMART WASH &amp; DRY • ALPHA 0.6</small>
 
         <div class="connection" id="connection">
             CONNECTING...
         </div>
+
     </div>
+
 </header>
 
 <nav>
+
     <button class="active" data-tab="home">
-        Wash
+        Laundry
     </button>
 
     <button data-tab="supplies">
@@ -175,9 +332,45 @@ footer {
     <button data-tab="settings">
         Settings
     </button>
+
 </nav>
 
+<!-- MAIN LAUNDRY SCREEN -->
+
 <section id="home">
+
+    <div class="section-label">
+        LAUNDRY MODE
+    </div>
+
+    <div class="modes">
+
+        <button data-mode="WASH"
+                class="active"
+                disabled>
+
+            <span class="mode-icon">&#9678;</span>
+            Wash Only
+
+        </button>
+
+        <button data-mode="DRY"
+                disabled>
+
+            <span class="mode-icon">&#9728;</span>
+            Dry Only
+
+        </button>
+
+        <button data-mode="COMBO"
+                disabled>
+
+            <span class="mode-icon">&#8635;</span>
+            Wash &amp; Dry
+
+        </button>
+
+    </div>
 
     <div class="panel clock">
 
@@ -193,40 +386,103 @@ footer {
             NORMAL WASH
         </small>
 
+        <div class="progress-track">
+
+            <div class="progress-fill"
+                 id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-label">
+        SELECT CYCLE
     </div>
 
     <div class="cycles">
 
         <button id="quick"
-                data-cycle="QUICK">
+                data-cycle="QUICK"
+                disabled>
 
             Quick<br>
-            <small>30 sec</small>
+            <small id="quickTime">30 sec</small>
 
         </button>
 
         <button id="normal"
                 data-cycle="NORMAL"
-                class="active">
+                class="active"
+                disabled>
 
             Normal<br>
-            <small>60 sec</small>
+            <small id="normalTime">60 sec</small>
 
         </button>
 
         <button id="heavy"
-                data-cycle="HEAVY">
+                data-cycle="HEAVY"
+                disabled>
 
             Heavy<br>
-            <small>90 sec</small>
+            <small id="heavyTime">90 sec</small>
 
         </button>
 
     </div>
 
+    <!-- LIVE STAGE INDICATORS -->
+
+    <div class="stage-row">
+
+        <div class="stage" id="washStage">
+
+            <span class="stage-name">
+                WASH
+            </span>
+
+            <span class="stage-time"
+                  id="washStageTime">
+                45 sec
+            </span>
+
+        </div>
+
+        <div class="stage" id="spinStage">
+
+            <span class="stage-name">
+                SPIN
+            </span>
+
+            <span class="stage-time"
+                  id="spinStageTime">
+                15 sec
+            </span>
+
+        </div>
+
+        <div class="stage" id="dryStage" hidden>
+
+            <span class="stage-name">
+                DRY
+            </span>
+
+            <span class="stage-time"
+                  id="dryStageTime">
+                60 sec
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- DETERGENT -->
+
     <div class="panel supply">
 
         <div>
+
             SUDZ Detergent<br>
 
             <small id="fragrance">
@@ -236,11 +492,18 @@ footer {
             <small>
                 Loads remaining
             </small>
+
+            <span id="detergentRequirement">
+                1 load required per cycle
+            </span>
+
         </div>
 
         <b id="loads">--</b>
 
     </div>
+
+    <!-- APPLIANCE CONTROLS -->
 
     <div class="buttons">
 
@@ -262,7 +525,17 @@ footer {
 
     </p>
 
+    <p class="delay-notice">
+
+        Remote commands may experience delays.
+        Please wait for your appliance to respond
+        before retrying.
+
+    </p>
+
 </section>
+
+<!-- SUPPLIES SCREEN -->
 
 <section id="supplies" hidden>
 
@@ -271,23 +544,53 @@ footer {
         <h2>SUDZ Detergent</h2>
 
         <p>
+
             <b id="supplyLoads">--</b>
             loads remaining
+
         </p>
 
         <p>
+
             Fragrance:
-            <span id="supplyFragrance">--</span>
+
+            <span id="supplyFragrance">
+                --
+            </span>
+
         </p>
 
         <small>
+
             Rez a SUDZ bottle beside your washer
             and select Refill Washer.
+
+        </small>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>Detergent Usage</h3>
+
+        <p>Wash Only: 1 load</p>
+
+        <p>Dry Only: No detergent required</p>
+
+        <p>Wash &amp; Dry: 1 load</p>
+
+        <small>
+
+            Cancelling a started wash does not
+            refund used detergent.
+
         </small>
 
     </div>
 
 </section>
+
+<!-- SETTINGS SCREEN -->
 
 <section id="settings" hidden>
 
@@ -295,20 +598,50 @@ footer {
 
         <h2>Appliance Information</h2>
 
-        <p>Model: FRESH Smart Washer</p>
+        <p>Model: FRESH Smart Wash &amp; Dry</p>
 
-        <p>Interface: Alpha 0.5</p>
+        <p>Interface: Alpha 0.6</p>
 
         <p>
-            Connection:
-            <span id="settingsConnection">
-                Connecting
-            </span>
+
+            Engine:
+
+            <span id="engineVersion">--</span>
+
         </p>
 
         <p>
+
+            Cloud Sync:
+
+            <span id="cloudVersion">--</span>
+
+        </p>
+
+        <p>
+
+            Remote Cycles:
+
+            <span id="remoteSupport">--</span>
+
+        </p>
+
+        <p>
+
+            Connection:
+
+            <span id="settingsConnection">
+                Connecting
+            </span>
+
+        </p>
+
+        <p>
+
             Last Sync:
+
             <span id="lastSync">--</span>
+
         </p>
 
         <button id="refresh">
@@ -317,7 +650,29 @@ footer {
 
     </div>
 
+    <div class="panel">
+
+        <h3>Smart Power</h3>
+
+        <p>
+
+            Your appliance automatically powers
+            off after 10 minutes of inactivity.
+
+        </p>
+
+        <small>
+
+            Active and paused laundry cycles
+            are protected from automatic shutdown.
+
+        </small>
+
+    </div>
+
 </section>
+
+<!-- HABI ASSISTANT -->
 
 <div class="panel assistant">
 
@@ -328,7 +683,9 @@ footer {
         <b>Habi</b>
 
         <p id="message" style="margin:6px 0">
-            Connecting to your washing machine...
+
+            Connecting to your laundry appliance...
+
         </p>
 
     </div>
@@ -345,17 +702,20 @@ footer {
 
 // =====================================================
 // [HABIT] FRESH OS
-// INTERACTIVE TOUCHSCREEN - ALPHA 0.5
+// SMART WASH & DRY TOUCHSCREEN
+// ALPHA 0.6
 //
-// QUICK WASH  - 30 SECONDS
-// NORMAL WASH - 60 SECONDS
-// HEAVY WASH  - 90 SECONDS
+// Compatible with:
+// Combo Engine Alpha 0.5.1
+// Cloud Sync Alpha 0.7.1
+// Cloudflare API Alpha 0.4
 //
-// Cloud API Alpha 0.4
-// Live cycle selection
-// Dynamic countdown preview
-// Physical cycle recognition
+// 9 laundry cycle combinations
+// Dynamic cycle durations
+// Live stage indicators
+// Detergent-free drying
 // Pending command protection
+// Physical cycle recognition
 // =====================================================
 
 const API =
@@ -373,20 +733,52 @@ const $ = id => document.getElementById(id);
 
 const POLL_INTERVAL = 5000;
 
+// =====================================================
+// OFFICIAL CYCLE TIMINGS
+// MATCHES COMBO ENGINE AND CLOUDFLARE
+// =====================================================
+
 const CYCLES = {
-    QUICK: 30,
-    NORMAL: 60,
-    HEAVY: 90
+
+    QUICK: {
+        wash: 20,
+        spin: 10,
+        dry: 30
+    },
+
+    NORMAL: {
+        wash: 45,
+        spin: 15,
+        dry: 60
+    },
+
+    HEAVY: {
+        wash: 65,
+        spin: 25,
+        dry: 90
+    }
 };
 
+const MODES = {
+
+    WASH: "Wash",
+
+    DRY: "Dry",
+
+    COMBO: "Wash & Dry"
+};
+
+let selectedMode = "WASH";
 let selectedCycle = "NORMAL";
 
 let washer = null;
+
 let fetching = false;
 let connected = false;
 let sending = false;
 
 let pending = null;
+
 let notice = "";
 let uncertainUntil = 0;
 
@@ -396,13 +788,32 @@ let freezeReason = "";
 let selectionPreview = false;
 
 // =====================================================
-// HELPERS
+// VALIDATION
 // =====================================================
 
 function validCycle(cycle) {
+
     return Object.prototype.hasOwnProperty.call(
         CYCLES, cycle
     );
+}
+
+function validMode(mode) {
+
+    return Object.prototype.hasOwnProperty.call(
+        MODES, mode
+    );
+}
+
+function cycleName(cycle) {
+
+    return cycle.charAt(0) +
+        cycle.slice(1).toLowerCase();
+}
+
+function modeName(mode) {
+
+    return MODES[mode] || "Wash";
 }
 
 function formatTime(seconds) {
@@ -423,6 +834,7 @@ function formatTime(seconds) {
 function setConnection(message, color) {
 
     $("connection").textContent = message;
+
     $("connection").style.color = color;
 
     $("settingsConnection").textContent =
@@ -431,27 +843,829 @@ function setConnection(message, color) {
 
 function isRunning() {
 
-    return washer &&
+    return Boolean(
+
+        washer &&
+
         ["WASHING", "PAUSED"].includes(
             washer.status
-        );
+        )
+    );
 }
 
 function isReady() {
 
-    return washer &&
+    return Boolean(
+
+        washer &&
+
         ["READY", "COMPLETE"].includes(
             washer.status
-        );
+        )
+    );
 }
 
 function remoteCyclesEnabled() {
 
     return Boolean(
+
         washer &&
-        washer.remote_cycles_enabled
+
+        washer.remote_cycles_enabled === true
     );
 }
+
+function selectionAvailable() {
+
+    if (
+        selectedMode === "WASH" &&
+        selectedCycle === "NORMAL"
+    ) {
+        return true;
+    }
+
+    return remoteCyclesEnabled();
+}
+
+function requiresDetergent() {
+
+    return selectedMode !== "DRY";
+}
+
+// =====================================================
+// DYNAMIC TIMING
+// =====================================================
+
+function getConfiguration(mode, cycle) {
+
+    const config =
+        CYCLES[cycle] || CYCLES.NORMAL;
+
+    let wash = config.wash;
+    let spin = config.spin;
+    let dry = config.dry;
+
+    if (mode === "WASH") {
+
+        dry = 0;
+
+    } else if (mode === "DRY") {
+
+        wash = 0;
+        spin = 0;
+    }
+
+    return {
+
+        wash: wash,
+        spin: spin,
+        dry: dry,
+
+        total: wash + spin + dry
+    };
+}
+
+function cycleDuration() {
+
+    return getConfiguration(
+
+        selectedMode,
+        selectedCycle
+
+    ).total;
+}
+
+function showActualCycle() {
+
+    return Boolean(
+
+        washer &&
+
+        !sending &&
+        !pending &&
+
+        (
+            isRunning() ||
+
+            (
+                washer.status === "COMPLETE" &&
+                !selectionPreview
+            )
+        )
+    );
+}
+
+function displayMode() {
+
+    if (
+        showActualCycle() &&
+        validMode(washer.mode)
+    ) {
+        return washer.mode;
+    }
+
+    return selectedMode;
+}
+
+function displayCycle() {
+
+    if (
+        showActualCycle() &&
+        validCycle(washer.cycle)
+    ) {
+        return washer.cycle;
+    }
+
+    return selectedCycle;
+}
+
+function displayConfiguration() {
+
+    const fallback = getConfiguration(
+
+        displayMode(),
+        displayCycle()
+    );
+
+    if (!showActualCycle())
+        return fallback;
+
+    const wash = Number(washer.wash_seconds);
+    const spin = Number(washer.spin_seconds);
+    const dry = Number(washer.dry_seconds);
+    const total = Number(washer.duration);
+
+    if (
+
+        Number.isFinite(wash) &&
+        Number.isFinite(spin) &&
+        Number.isFinite(dry) &&
+        Number.isFinite(total) &&
+
+        wash >= 0 &&
+        spin >= 0 &&
+        dry >= 0 &&
+        total > 0 &&
+
+        wash + spin + dry === total
+
+    ) {
+
+        return {
+            wash: wash,
+            spin: spin,
+            dry: dry,
+            total: total
+        };
+    }
+
+    return fallback;
+}
+
+// =====================================================
+// MODE AND CYCLE SELECTION
+// =====================================================
+
+function updateSelectionButtons() {
+
+    const mode = displayMode();
+    const cycle = displayCycle();
+
+    document.querySelectorAll("[data-mode]")
+        .forEach(button => {
+
+            const active =
+                button.dataset.mode === mode;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+
+    document.querySelectorAll("[data-cycle]")
+        .forEach(button => {
+
+            const active =
+                button.dataset.cycle === cycle;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+
+    $("quickTime").textContent =
+
+        getConfiguration(
+            mode, "QUICK"
+        ).total + " sec";
+
+    $("normalTime").textContent =
+
+        getConfiguration(
+            mode, "NORMAL"
+        ).total + " sec";
+
+    $("heavyTime").textContent =
+
+        getConfiguration(
+            mode, "HEAVY"
+        ).total + " sec";
+
+    $("cycleLabel").textContent =
+
+        cycle + " " +
+        modeName(mode).toUpperCase();
+
+    $("detergentRequirement").textContent =
+
+        mode === "DRY"
+
+        ? "No detergent required"
+
+        : "1 load required per cycle";
+
+    $("detergentRequirement").style.color =
+
+        mode === "DRY"
+
+        ? "#70ff9d"
+
+        : "#acacc7";
+}
+
+function selectMode(mode) {
+
+    if (!validMode(mode))
+        return;
+
+    if (
+        !connected ||
+        !isReady() ||
+        sending ||
+        pending
+    ) return;
+
+    selectedMode = mode;
+
+    selectionPreview = true;
+    notice = "";
+
+    render();
+}
+
+function selectCycle(cycle) {
+
+    if (!validCycle(cycle))
+        return;
+
+    if (
+        !connected ||
+        !isReady() ||
+        sending ||
+        pending
+    ) return;
+
+    selectedCycle = cycle;
+
+    selectionPreview = true;
+    notice = "";
+
+    render();
+}
+
+// =====================================================
+// LIVE COUNTDOWN
+// =====================================================
+
+function liveRemaining() {
+
+    if (!washer)
+        return 0;
+
+    if (washer.status === "COMPLETE")
+        return 0;
+
+    const duration =
+
+        Number(washer.duration) ||
+        getConfiguration(
+
+            validMode(washer.mode)
+                ? washer.mode
+                : "WASH",
+
+            validCycle(washer.cycle)
+                ? washer.cycle
+                : "NORMAL"
+
+        ).total;
+
+    let remaining = Number(washer.remaining) || 0;
+
+    if (washer.status === "WASHING") {
+
+        const finishTime =
+            Number(washer.finish_time);
+
+        if (
+            Number.isFinite(finishTime) &&
+            finishTime > 0
+        ) {
+
+            remaining =
+
+                finishTime -
+                Math.floor(Date.now() / 1000);
+        }
+    }
+
+    return Math.max(
+
+        0,
+
+        Math.min(
+            duration,
+            remaining
+        )
+    );
+}
+
+function displayedRemaining() {
+
+    if (frozenSeconds !== null)
+        return frozenSeconds;
+
+    if (!washer)
+        return cycleDuration();
+
+    if (
+
+        washer.status === "READY" ||
+
+        (
+            washer.status === "COMPLETE" &&
+            selectionPreview
+        )
+
+    ) {
+        return cycleDuration();
+    }
+
+    return liveRemaining();
+}
+
+// =====================================================
+// LIVE STAGE CALCULATIONS
+// =====================================================
+
+function stageInformation() {
+
+    const config = displayConfiguration();
+
+    const stages = [];
+
+    if (config.wash > 0) {
+
+        stages.push({
+
+            name: "WASH",
+            duration: config.wash
+
+        });
+    }
+
+    if (config.spin > 0) {
+
+        stages.push({
+
+            name: "SPIN",
+            duration: config.spin
+
+        });
+    }
+
+    if (config.dry > 0) {
+
+        stages.push({
+
+            name: "DRY",
+            duration: config.dry
+
+        });
+    }
+
+    const waitingForStart =
+
+        freezeReason === "START" &&
+        frozenSeconds !== null;
+
+    const active =
+
+        isRunning() &&
+        !waitingForStart;
+
+    const complete =
+
+        washer &&
+        washer.status === "COMPLETE" &&
+        !selectionPreview &&
+        !waitingForStart;
+
+    let elapsed = 0;
+
+    if (active) {
+
+        elapsed = Math.max(
+
+            0,
+
+            Math.min(
+
+                config.total,
+
+                config.total -
+                displayedRemaining()
+            )
+        );
+
+    } else if (complete) {
+
+        elapsed = config.total;
+    }
+
+    let position = 0;
+
+    return stages.map(stage => {
+
+        const start = position;
+
+        const end = start + stage.duration;
+
+        position = end;
+
+        let state = "WAITING";
+        let remaining = stage.duration;
+
+        if (elapsed >= end) {
+
+            state = "DONE";
+            remaining = 0;
+
+        } else if (
+            active &&
+            elapsed >= start
+        ) {
+
+            state = "ACTIVE";
+
+            remaining = end - elapsed;
+        }
+
+        return {
+
+            name: stage.name,
+            duration: stage.duration,
+            state: state,
+            remaining: remaining
+        };
+    });
+}
+
+function currentStage() {
+
+    const stages = stageInformation();
+
+    const active = stages.find(
+
+        stage => stage.state === "ACTIVE"
+    );
+
+    if (active)
+        return active.name;
+
+    if (
+        isRunning() &&
+        displayedRemaining() <= 0
+    ) {
+        return "FINISHING";
+    }
+
+    return "READY";
+}
+
+function updateStages() {
+
+    const stages = stageInformation();
+
+    const paused =
+
+        washer &&
+        washer.status === "PAUSED";
+
+    const elements = {
+
+        WASH: {
+            box: $("washStage"),
+            time: $("washStageTime")
+        },
+
+        SPIN: {
+            box: $("spinStage"),
+            time: $("spinStageTime")
+        },
+
+        DRY: {
+            box: $("dryStage"),
+            time: $("dryStageTime")
+        }
+    };
+
+    Object.keys(elements).forEach(name => {
+
+        const element = elements[name];
+
+        const stage = stages.find(
+
+            item => item.name === name
+        );
+
+        element.box.hidden = !stage;
+
+        if (!stage)
+            return;
+
+        element.box.classList.remove(
+
+            "active",
+            "done",
+            "paused"
+        );
+
+        if (stage.state === "DONE") {
+
+            element.box.classList.add("done");
+
+            element.time.textContent =
+                "Complete";
+
+        } else if (stage.state === "ACTIVE") {
+
+            element.box.classList.add(
+
+                paused ? "paused" : "active"
+            );
+
+            element.time.textContent =
+
+                formatTime(stage.remaining);
+
+        } else {
+
+            element.time.textContent =
+
+                stage.duration + " sec";
+        }
+    });
+}
+
+function updateProgress() {
+
+    const config = displayConfiguration();
+
+    let progress = 0;
+
+    if (
+
+        washer &&
+
+        (
+            isRunning() ||
+
+            (
+                washer.status === "COMPLETE" &&
+                !selectionPreview
+            )
+        ) &&
+
+        freezeReason !== "START"
+
+    ) {
+
+        progress =
+
+            (
+                config.total -
+                displayedRemaining()
+            ) / config.total * 100;
+    }
+
+    progress = Math.max(
+
+        0,
+        Math.min(100, progress)
+    );
+
+    $("progressFill").style.width =
+
+        progress + "%";
+}
+
+// =====================================================
+// COMMAND DISPLAY FREEZE
+// =====================================================
+
+function freezeForCommand(action) {
+
+    freezeReason = action;
+
+    if (action === "START") {
+
+        frozenSeconds = cycleDuration();
+
+        $("status").textContent =
+            "STARTING";
+
+    } else if (action === "PAUSE") {
+
+        frozenSeconds = liveRemaining();
+
+        $("status").textContent =
+            "PAUSING";
+
+    } else if (action === "RESUME") {
+
+        frozenSeconds =
+            Number(washer.remaining) || 0;
+
+        $("status").textContent =
+            "RESUMING";
+
+    } else if (action === "CANCEL") {
+
+        frozenSeconds = liveRemaining();
+
+        $("status").textContent =
+            "CANCELLING";
+    }
+
+    $("clock").textContent =
+
+        formatTime(frozenSeconds);
+}
+
+function releaseFreeze() {
+
+    frozenSeconds = null;
+    freezeReason = "";
+}
+
+function updateClock() {
+
+    if (!washer || !connected)
+        return;
+
+    $("clock").textContent =
+
+        formatTime(displayedRemaining());
+
+    updateStages();
+    updateProgress();
+}
+
+// =====================================================
+// BUTTON AVAILABILITY
+// =====================================================
+
+function cloudCommandPending() {
+
+    return Boolean(
+
+        washer &&
+        washer.command &&
+
+        washer.command.status === "PENDING" &&
+
+        Number(washer.command.expires_at) >
+            Date.now()
+    );
+}
+
+function isBusy() {
+
+    return Boolean(
+
+        sending ||
+        pending !== null ||
+        Date.now() < uncertainUntil ||
+        cloudCommandPending()
+    );
+}
+
+function controls() {
+
+    const busy = isBusy();
+
+    const enabled = Boolean(
+
+        connected &&
+        washer &&
+        controlToken &&
+        washer.controls_enabled &&
+        washer.power !== "OFF" &&
+        !busy
+    );
+
+    const ready = isReady();
+    const running = isRunning();
+
+    const available =
+        selectionAvailable();
+
+    const enoughDetergent = Boolean(
+
+        washer &&
+
+        (
+            !requiresDetergent() ||
+            Number(washer.detergent) > 0
+        )
+    );
+
+    document.querySelectorAll(
+        "[data-mode], [data-cycle]"
+    ).forEach(button => {
+
+        button.disabled = !(
+            enabled && ready
+        );
+    });
+
+    $("start").disabled = !(
+
+        enabled &&
+
+        (
+            running ||
+
+            (
+                ready &&
+                available &&
+                enoughDetergent
+            )
+        )
+    );
+
+    $("cancel").disabled = !(
+
+        enabled && running
+    );
+
+    $("commandNotice").textContent =
+
+        !connected
+
+        ? "Waiting for appliance connection."
+
+        : !controlToken ||
+          !washer.controls_enabled
+
+        ? "Touchscreen controls unavailable."
+
+        : busy
+
+        ? notice ||
+          "Waiting for appliance confirmation..."
+
+        : ready && !available
+
+        ? "Remote mode and cycle support requires " +
+          "the latest appliance update."
+
+        : ready && !enoughDetergent
+
+        ? "Please refill your SUDZ detergent."
+
+        : notice ||
+          "Touchscreen controls ready.";
+
+    updateSelectionButtons();
+}
+
+// =====================================================
+// COMMAND CONFIRMATION
+// =====================================================
 
 function expectedStatus(action) {
 
@@ -470,342 +1684,6 @@ function expectedStatus(action) {
     return "";
 }
 
-// =====================================================
-// CYCLE SELECTION
-// =====================================================
-
-function cycleDuration() {
-
-    return CYCLES[selectedCycle] || 60;
-}
-
-function updateCycleButtons() {
-
-    let activeCycle = selectedCycle;
-
-    if (
-        isRunning() &&
-        validCycle(washer.cycle)
-    ) {
-        activeCycle = washer.cycle;
-    }
-
-    document.querySelectorAll("[data-cycle]")
-        .forEach(button => {
-
-            const active =
-                button.dataset.cycle === activeCycle;
-
-            button.classList.toggle(
-                "active",
-                active
-            );
-
-            button.setAttribute(
-                "aria-pressed",
-                String(active)
-            );
-        });
-}
-
-function updateCycleLabel() {
-
-    if (
-        washer &&
-        (
-            isRunning() ||
-            (
-                washer.status === "COMPLETE" &&
-                !selectionPreview &&
-                !sending &&
-                !pending
-            )
-        )
-    ) {
-
-        const cycle =
-            validCycle(washer.cycle)
-            ? washer.cycle
-            : "NORMAL";
-
-        let mode = "WASH";
-
-        if (washer.mode === "DRY")
-            mode = "DRY";
-
-        if (washer.mode === "COMBO")
-            mode = "WASH & DRY";
-
-        $("cycleLabel").textContent =
-            cycle + " " + mode;
-
-        return;
-    }
-
-    $("cycleLabel").textContent =
-        selectedCycle + " WASH";
-}
-
-function selectCycle(cycle) {
-
-    if (!validCycle(cycle))
-        return;
-
-    if (
-        !connected ||
-        !isReady() ||
-        sending ||
-        pending
-    ) return;
-
-    selectedCycle = cycle;
-
-    selectionPreview = true;
-
-    notice = "";
-
-    updateCycleButtons();
-    updateCycleLabel();
-    updateClock();
-    controls();
-
-    if (
-        cycle !== "NORMAL" &&
-        !remoteCyclesEnabled()
-    ) {
-
-        $("message").textContent =
-            "Cycle selected. Appliance remote cycle " +
-            "support is required.";
-
-        return;
-    }
-
-    $("message").textContent =
-        cycle.charAt(0) +
-        cycle.slice(1).toLowerCase() +
-        " Wash selected. " +
-        cycleDuration() +
-        " seconds. Ready when you are!";
-}
-
-// =====================================================
-// LIVE COUNTDOWN
-// =====================================================
-
-function liveRemaining() {
-
-    if (!washer) return 0;
-
-    if (washer.status === "COMPLETE")
-        return 0;
-
-    if (washer.status !== "WASHING") {
-
-        return Math.max(
-            0,
-            Number(washer.remaining) || 0
-        );
-    }
-
-    return Math.max(
-        0,
-        Math.min(
-            Number(washer.duration) || 60,
-
-            Number(washer.finish_time) -
-                Math.floor(Date.now() / 1000)
-        )
-    );
-}
-
-// =====================================================
-// DISPLAY FREEZE
-// =====================================================
-
-function freezeForCommand(action) {
-
-    freezeReason = action;
-
-    if (action === "START") {
-
-        frozenSeconds = cycleDuration();
-
-        $("status").textContent =
-            "STARTING";
-
-        $("message").textContent =
-            "Starting your " +
-            selectedCycle.toLowerCase() +
-            " wash...";
-
-    } else if (action === "PAUSE") {
-
-        frozenSeconds = liveRemaining();
-
-        $("status").textContent =
-            "PAUSING";
-
-        $("message").textContent =
-            "Pausing your laundry cycle...";
-
-    } else if (action === "RESUME") {
-
-        frozenSeconds =
-            Number(washer.remaining) || 0;
-
-        $("status").textContent =
-            "RESUMING";
-
-        $("message").textContent =
-            "Resuming your laundry cycle...";
-
-    } else if (action === "CANCEL") {
-
-        frozenSeconds = liveRemaining();
-
-        $("status").textContent =
-            "CANCELLING";
-
-        $("message").textContent =
-            "Cancelling your laundry cycle...";
-    }
-
-    $("clock").textContent =
-        formatTime(frozenSeconds);
-}
-
-function releaseFreeze() {
-
-    frozenSeconds = null;
-    freezeReason = "";
-}
-
-function updateClock() {
-
-    if (!washer || !connected)
-        return;
-
-    if (frozenSeconds !== null) {
-
-        $("clock").textContent =
-            formatTime(frozenSeconds);
-
-        return;
-    }
-
-    if (
-        washer.status === "READY" ||
-        (
-            washer.status === "COMPLETE" &&
-            selectionPreview
-        )
-    ) {
-
-        $("clock").textContent =
-            formatTime(cycleDuration());
-
-        return;
-    }
-
-    $("clock").textContent =
-        formatTime(liveRemaining());
-}
-
-// =====================================================
-// BUTTON CONTROLS
-// =====================================================
-
-function controls() {
-
-    const cloudPending =
-        washer &&
-        washer.command &&
-        washer.command.status === "PENDING" &&
-        Number(washer.command.expires_at) >
-            Date.now();
-
-    const busy =
-        sending ||
-        pending !== null ||
-        Date.now() < uncertainUntil ||
-        cloudPending;
-
-    const enabled =
-        connected &&
-        washer &&
-        Boolean(controlToken) &&
-        washer.controls_enabled &&
-        washer.power !== "OFF" &&
-        !busy;
-
-    const running = isRunning();
-    const ready = isReady();
-
-    const cycleAvailable =
-        selectedCycle === "NORMAL" ||
-        remoteCyclesEnabled();
-
-    document.querySelectorAll("[data-cycle]")
-        .forEach(button => {
-
-            button.disabled = !(
-                enabled &&
-                ready
-            );
-        });
-
-    $("start").disabled = !(
-        enabled &&
-        (
-            running ||
-            (
-                ready &&
-                cycleAvailable &&
-                Number(washer.detergent) > 0
-            )
-        )
-    );
-
-    $("cancel").disabled = !(
-        enabled &&
-        running
-    );
-
-    $("commandNotice").textContent =
-        !connected
-
-        ? "Waiting for appliance connection."
-
-        : !controlToken ||
-          !washer.controls_enabled
-
-        ? "Touchscreen controls unavailable."
-
-        : busy
-
-        ? notice ||
-          "Waiting for washer confirmation..."
-
-        : ready && !cycleAvailable
-
-        ? "Remote Quick and Heavy support requires " +
-          "the appliance script update."
-
-        : ready && Number(washer.detergent) <= 0
-
-        ? "Please refill your SUDZ detergent."
-
-        : notice ||
-          "Touchscreen controls ready.";
-
-    updateCycleButtons();
-}
-
-// =====================================================
-// COMMAND CONFIRMATION
-// =====================================================
-
 function checkCommand() {
 
     if (!pending || !washer)
@@ -814,19 +1692,29 @@ function checkCommand() {
     const command = washer.command;
 
     if (
+
         command &&
+
         command.command_id === pending.id
+
     ) {
 
         if (
+
             command.status === "REJECTED" ||
+
             command.status === "EXPIRED"
+
         ) {
 
             notice =
+
                 pending.action + " " +
+
                 command.status.toLowerCase() +
+
                 ". " +
+
                 (command.message || "");
 
             pending = null;
@@ -841,135 +1729,214 @@ function checkCommand() {
 
         if (command.status === "EXECUTED") {
 
-            const expected =
+            let confirmed =
+
+                washer.status ===
                 expectedStatus(pending.action);
 
-            let confirmed =
-                washer.status === expected;
-
             if (
+
                 pending.action === "START" ||
+
                 pending.action === "RESUME"
+
             ) {
 
                 if (
+
                     washer.status === "COMPLETE" &&
+
                     Number(washer.updated) >=
                         pending.submitted
+
                 ) {
+
                     confirmed = true;
                 }
             }
 
             if (
+
                 pending.action === "START" &&
                 confirmed
+
             ) {
 
                 confirmed =
-                    washer.mode === "WASH" &&
+
+                    washer.mode === pending.mode &&
+
                     washer.cycle === pending.cycle;
             }
 
             if (confirmed) {
 
                 notice =
+
                     pending.action +
-                    " confirmed by washer.";
+
+                    " confirmed by appliance.";
 
                 pending = null;
 
                 releaseFreeze();
 
                 uncertainUntil = 0;
+
                 selectionPreview = false;
 
                 return;
             }
 
             notice =
+
                 "Command executed. Updating display...";
         }
     }
 
-    // Independent timeout prevents a permanent
-    // frozen countdown if the state changes again.
+    // Prevent an indefinitely frozen display.
 
     if (
+
         pending &&
+
         Date.now() > pending.deadline
+
     ) {
 
         notice =
-            "Confirmation delayed. Check your washer.";
+
+            "Confirmation delayed. Check your " +
+
+            "appliance before retrying.";
 
         pending = null;
 
         releaseFreeze();
 
         uncertainUntil =
+
             Date.now() + 10000;
     }
 }
 
 // =====================================================
-// SEND COMMAND
+// SEND REMOTE COMMAND
 // =====================================================
 
 async function sendCommand(action) {
 
     if (
-        sending ||
-        pending ||
+
         !connected ||
+
+        !washer ||
+
         !controlToken ||
-        Date.now() < uncertainUntil
+
+        !washer.controls_enabled ||
+
+        isBusy()
+
+    ) return;
+
+    if (action === "START") {
+
+        if (!isReady())
+            return;
+
+        if (!selectionAvailable()) {
+
+            notice =
+
+                "Remote mode or cycle not enabled.";
+
+            controls();
+
+            return;
+        }
+
+        if (
+
+            requiresDetergent() &&
+
+            Number(washer.detergent) <= 0
+
+        ) {
+
+            notice =
+
+                "Please refill your SUDZ detergent.";
+
+            controls();
+
+            return;
+        }
+    }
+
+    if (
+
+        action === "PAUSE" &&
+
+        washer.status !== "WASHING"
+
     ) return;
 
     if (
-        action === "START" &&
-        selectedCycle !== "NORMAL" &&
-        !remoteCyclesEnabled()
-    ) {
 
-        notice =
-            "Remote cycle selection is not enabled.";
+        action === "RESUME" &&
 
-        controls();
+        washer.status !== "PAUSED"
 
-        return;
-    }
+    ) return;
+
+    if (
+
+        action === "CANCEL" &&
+
+        !isRunning()
+
+    ) return;
+
+    const requestedMode = selectedMode;
 
     const requestedCycle = selectedCycle;
+
     const submitted = Date.now();
 
     freezeForCommand(action);
 
     sending = true;
+
     notice = "";
 
-    controls();
+    render();
 
     const controller =
         new AbortController();
 
     const timeout = setTimeout(
+
         () => controller.abort(),
+
         12000
     );
 
     try {
 
         const payload = {
+
             appliance_id: applianceID,
+
             action: action
         };
 
-        // Send the actual selected wash cycle.
+        // Send actual selected mode and cycle.
 
         if (action === "START") {
 
-            payload.mode = "WASH";
+            payload.mode = requestedMode;
+
             payload.cycle = requestedCycle;
         }
 
@@ -978,9 +1945,11 @@ async function sendCommand(action) {
             API + "/command",
 
             {
+
                 method: "POST",
 
                 headers: {
+
                     "Content-Type":
                         "application/json",
 
@@ -997,20 +1966,29 @@ async function sendCommand(action) {
         const data = await response.json();
 
         if (
+
             response.status !== 202 ||
+
             !data.success ||
+
             !data.command_id
+
         ) {
 
             notice =
+
                 data.message ||
+
                 data.error ||
+
                 "Command not accepted.";
 
             releaseFreeze();
 
             uncertainUntil =
+
                 Date.now() +
+
                 (
                     response.status >= 500
                     ? 35000
@@ -1020,28 +1998,44 @@ async function sendCommand(action) {
         } else {
 
             pending = {
+
                 id: data.command_id,
+
                 action: action,
+
+                mode: requestedMode,
+
                 cycle: requestedCycle,
+
                 submitted: submitted,
 
                 deadline:
+
                     (
                         Number(data.expires_at) ||
+
                         Date.now() + 30000
+
                     ) + 15000
             };
+
+            notice =
+
+                "Command sent. Waiting for appliance...";
         }
 
     } catch (error) {
 
         notice =
-            "Delivery uncertain. Check the washer " +
-            "before retrying.";
+
+            "Delivery uncertain. Check your " +
+
+            "appliance before retrying.";
 
         releaseFreeze();
 
         uncertainUntil =
+
             Date.now() + 35000;
 
     } finally {
@@ -1050,31 +2044,295 @@ async function sendCommand(action) {
 
         sending = false;
 
-        controls();
+        render();
+
         sync();
     }
 }
 
 // =====================================================
-// LIVE STAGE
+// STATUS DISPLAY
 // =====================================================
 
 function stageLabel() {
 
-    if (!washer)
-        return "";
+    const stage = currentStage();
 
-    if (washer.stage === "SPIN")
+    if (stage === "SPIN")
         return "SPINNING";
 
-    if (washer.stage === "DRY")
+    if (stage === "DRY")
         return "DRYING";
+
+    if (stage === "FINISHING")
+        return "FINISHING";
 
     return "WASHING";
 }
 
+function updateStatus() {
+
+    if (!washer)
+        return;
+
+    const waiting =
+
+        frozenSeconds !== null &&
+
+        (sending || pending !== null);
+
+    if (waiting) {
+
+        const labels = {
+
+            START: "STARTING",
+
+            PAUSE: "PAUSING",
+
+            RESUME: "RESUMING",
+
+            CANCEL: "CANCELLING"
+        };
+
+        $("status").textContent =
+
+            labels[freezeReason] ||
+
+            "PLEASE WAIT";
+
+    } else if (!connected) {
+
+        $("status").textContent =
+
+            "OFFLINE";
+
+    } else if (
+
+        washer.status === "WASHING"
+
+    ) {
+
+        $("status").textContent =
+
+            stageLabel();
+
+    } else {
+
+        $("status").textContent =
+
+            washer.status;
+    }
+
+    const colors = {
+
+        READY: "#aaff00",
+
+        WASHING: "#00e5ff",
+
+        SPINNING: "#00e5ff",
+
+        DRYING: "#ffb65c",
+
+        PAUSED: "#ffd35c",
+
+        COMPLETE: "#70ff9d",
+
+        FINISHING: "#70ff9d",
+
+        PAUSING: "#ffd35c",
+
+        RESUMING: "#00e5ff",
+
+        STARTING: "#00e5ff",
+
+        CANCELLING: "#ffd35c",
+
+        OFFLINE: "#ff6565"
+    };
+
+    $("status").style.color =
+
+        colors[$("status").textContent] ||
+
+        "#ffffff";
+}
+
 // =====================================================
-// RENDER
+// HABI SMART MESSAGES
+// =====================================================
+
+function updateHabi() {
+
+    if (!washer || !connected) {
+
+        $("message").textContent =
+
+            "Waiting for your appliance connection.";
+
+        return;
+    }
+
+    if (
+
+        frozenSeconds !== null &&
+
+        (sending || pending)
+
+    ) {
+
+        $("message").textContent =
+
+            "Your command is on its way! " +
+
+            "Please wait for the appliance to respond.";
+
+        return;
+    }
+
+    if (washer.status === "PAUSED") {
+
+        $("message").textContent =
+
+            "Your laundry cycle is paused. " +
+
+            "Resume whenever you're ready.";
+
+        return;
+    }
+
+    if (washer.status === "WASHING") {
+
+        const stage = currentStage();
+
+        if (stage === "SPIN") {
+
+            $("message").textContent =
+
+                "Spinning your laundry to remove " +
+
+                "excess water!";
+
+        } else if (stage === "DRY") {
+
+            $("message").textContent =
+
+                "Your laundry is drying!";
+
+        } else if (stage === "FINISHING") {
+
+            $("message").textContent =
+
+                "Almost done! Waiting for your " +
+
+                "appliance to confirm completion.";
+
+        } else {
+
+            $("message").textContent =
+
+                "Getting your laundry fresh and clean!";
+        }
+
+        return;
+    }
+
+    if (
+
+        washer.status === "COMPLETE" &&
+
+        !selectionPreview
+
+    ) {
+
+        if (washer.mode === "DRY") {
+
+            $("message").textContent =
+
+                "All dry! Your laundry is ready.";
+
+        } else if (washer.mode === "COMBO") {
+
+            $("message").textContent =
+
+                "Fresh, clean and dry! " +
+
+                "Your laundry is ready.";
+
+        } else {
+
+            $("message").textContent =
+
+                "All clean! Your wash is complete.";
+        }
+
+        return;
+    }
+
+    if (!selectionAvailable()) {
+
+        $("message").textContent =
+
+            "This selection requires the latest " +
+
+            "appliance update.";
+
+        return;
+    }
+
+    if (selectedMode === "DRY") {
+
+        $("message").textContent =
+
+            cycleName(selectedCycle) +
+
+            " Dry selected. " +
+
+            cycleDuration() +
+
+            " seconds. No detergent needed!";
+
+        return;
+    }
+
+    if (Number(washer.detergent) <= 0) {
+
+        $("message").textContent =
+
+            "Time to refill your SUDZ detergent. " +
+
+            "You can still use Dry Only.";
+
+        return;
+    }
+
+    if (selectedMode === "COMBO") {
+
+        $("message").textContent =
+
+            cycleName(selectedCycle) +
+
+            " Wash & Dry selected. " +
+
+            cycleDuration() +
+
+            " seconds. I'll handle everything!";
+
+        return;
+    }
+
+    $("message").textContent =
+
+        cycleName(selectedCycle) +
+
+        " Wash selected. " +
+
+        cycleDuration() +
+
+        " seconds. Ready when you are!";
+}
+
+// =====================================================
+// MAIN RENDER
 // =====================================================
 
 function render() {
@@ -1084,43 +2342,34 @@ function render() {
 
     checkCommand();
 
-    const isWaiting =
+    const waiting =
+
         frozenSeconds !== null &&
+
         (sending || pending !== null);
 
-    if (isRunning() && !isWaiting) {
+    if (
+
+        !waiting &&
+
+        (
+            isRunning() ||
+
+            (
+                washer.status === "COMPLETE" &&
+                !selectionPreview
+            )
+        )
+
+    ) {
+
+        if (validMode(washer.mode))
+            selectedMode = washer.mode;
 
         if (validCycle(washer.cycle))
             selectedCycle = washer.cycle;
 
         selectionPreview = false;
-    }
-
-    if (!isWaiting) {
-
-        $("status").textContent =
-            washer.status === "WASHING"
-
-            ? stageLabel()
-
-            : washer.status;
-
-    } else {
-
-        $("status").textContent =
-            freezeReason === "PAUSE"
-
-            ? "PAUSING"
-
-            : freezeReason === "RESUME"
-
-            ? "RESUMING"
-
-            : freezeReason === "START"
-
-            ? "STARTING"
-
-            : "CANCELLING";
     }
 
     $("loads").textContent =
@@ -1130,32 +2379,38 @@ function render() {
         washer.detergent;
 
     $("fragrance").textContent =
-        washer.fragrance;
+        washer.fragrance || "None";
 
     $("supplyFragrance").textContent =
-        washer.fragrance;
+        washer.fragrance || "None";
+
+    $("engineVersion").textContent =
+        washer.engine_version || "--";
+
+    $("cloudVersion").textContent =
+        washer.cloud_version || "--";
+
+    $("remoteSupport").textContent =
+
+        remoteCyclesEnabled()
+
+        ? "Enabled"
+
+        : "Unavailable";
+
+    $("remoteSupport").style.color =
+
+        remoteCyclesEnabled()
+
+        ? "#70ff9d"
+
+        : "#ffd35c";
 
     $("lastSync").textContent =
+
         new Date(
             washer.updated
         ).toLocaleTimeString();
-
-    const colors = {
-        READY: "#aaff00",
-        WASHING: "#00e5ff",
-        SPINNING: "#00e5ff",
-        DRYING: "#ffb65c",
-        PAUSED: "#ffd35c",
-        COMPLETE: "#70ff9d",
-        PAUSING: "#ffd35c",
-        RESUMING: "#00e5ff",
-        STARTING: "#00e5ff",
-        CANCELLING: "#ffd35c"
-    };
-
-    $("status").style.color =
-        colors[$("status").textContent] ||
-        "#ffffff";
 
     if (Number(washer.detergent) === 0) {
 
@@ -1173,12 +2428,39 @@ function render() {
             "#d65cff";
     }
 
-    if (washer.status === "WASHING") {
+    if (waiting) {
+
+        const labels = {
+
+            START: "Starting...",
+
+            PAUSE: "Pausing...",
+
+            RESUME: "Resuming...",
+
+            CANCEL: "Cancelling..."
+        };
+
+        $("start").textContent =
+
+            labels[freezeReason] ||
+
+            "Please Wait";
+
+    } else if (
+
+        washer.status === "WASHING"
+
+    ) {
 
         $("start").textContent =
             "Pause";
 
-    } else if (washer.status === "PAUSED") {
+    } else if (
+
+        washer.status === "PAUSED"
+
+    ) {
 
         $("start").textContent =
             "Resume";
@@ -1186,89 +2468,37 @@ function render() {
     } else {
 
         $("start").textContent =
+
             "Start " +
-            selectedCycle.charAt(0) +
-            selectedCycle.slice(1).toLowerCase() +
-            " Wash";
+
+            cycleName(selectedCycle) +
+
+            " " +
+
+            modeName(selectedMode);
     }
 
-    if (isWaiting) {
+    updateSelectionButtons();
 
-        $("message").textContent =
-            "Waiting for your washer to confirm...";
-
-    } else if (washer.status === "WASHING") {
-
-        if (washer.stage === "SPIN") {
-
-            $("message").textContent =
-                "Spinning your laundry!";
-
-        } else if (washer.stage === "DRY") {
-
-            $("message").textContent =
-                "Your laundry is drying!";
-
-        } else {
-
-            $("message").textContent =
-                "Your " +
-                selectedCycle.toLowerCase() +
-                " wash is running!";
-        }
-
-    } else if (washer.status === "PAUSED") {
-
-        $("message").textContent =
-            "Your laundry cycle is paused.";
-
-    } else if (
-        washer.status === "COMPLETE" &&
-        !selectionPreview
-    ) {
-
-        $("message").textContent =
-            "All clean! Your laundry is complete.";
-
-    } else if (selectionPreview) {
-
-        $("message").textContent =
-            selectedCycle.charAt(0) +
-            selectedCycle.slice(1).toLowerCase() +
-            " Wash selected. " +
-            cycleDuration() +
-            " seconds.";
-
-    } else {
-
-        $("message").textContent =
-            Number(washer.detergent) > 0
-
-            ? "Ready when you are!"
-
-            : "Time to refill your SUDZ detergent.";
-    }
-
-    updateCycleLabel();
+    updateStatus();
 
     if (!connected) {
 
         $("clock").textContent =
             "--:--";
 
-        $("message").textContent =
-            "Waiting for your appliance connection.";
-
     } else {
 
         updateClock();
     }
 
+    updateHabi();
+
     controls();
 }
 
 // =====================================================
-// CLOUD STATUS
+// CLOUD STATUS SYNCHRONIZATION
 // =====================================================
 
 async function sync() {
@@ -1276,15 +2506,19 @@ async function sync() {
     if (!applianceID || !readToken) {
 
         setConnection(
+
             "● AWAITING APPLIANCE",
+
             "#ffd35c"
         );
 
         $("status").textContent =
+
             "NOT CONNECTED";
 
         $("message").textContent =
-            "Open FRESH OS from your washing machine.";
+
+            "Open FRESH OS from your laundry appliance.";
 
         controls();
 
@@ -1300,7 +2534,9 @@ async function sync() {
         new AbortController();
 
     const timeout = setTimeout(
+
         () => controller.abort(),
+
         12000
     );
 
@@ -1309,9 +2545,11 @@ async function sync() {
         const response = await fetch(
 
             API + "/status?id=" +
+
             encodeURIComponent(applianceID),
 
             {
+
                 headers: {
 
                     "Authorization":
@@ -1337,30 +2575,42 @@ async function sync() {
         washer = data;
 
         connected = Boolean(
+
             washer.online &&
+
             washer.power !== "OFF"
         );
 
-        if (
-            firstConnection &&
-            validCycle(washer.selected_cycle)
-        ) {
+        if (firstConnection) {
 
-            selectedCycle =
-                washer.selected_cycle;
+            if (validMode(washer.selected_mode)) {
+
+                selectedMode =
+                    washer.selected_mode;
+            }
+
+            if (validCycle(washer.selected_cycle)) {
+
+                selectedCycle =
+                    washer.selected_cycle;
+            }
         }
 
         if (connected) {
 
             setConnection(
+
                 "● APPLIANCE ONLINE",
+
                 "#70ff9d"
             );
 
         } else {
 
             setConnection(
+
                 "● APPLIANCE OFFLINE",
+
                 "#ff6565"
             );
         }
@@ -1372,7 +2622,9 @@ async function sync() {
         connected = false;
 
         setConnection(
+
             "● RECONNECTING",
+
             "#ff6565"
         );
 
@@ -1383,7 +2635,10 @@ async function sync() {
         }
 
         $("message").textContent =
+
             "Waiting for your appliance to reconnect.";
+
+        updateStatus();
 
         controls();
 
@@ -1408,18 +2663,39 @@ document.querySelectorAll("[data-tab]")
                 .forEach(tab => {
 
                     tab.classList.toggle(
+
                         "active",
+
                         tab === button
                     );
 
                     $(tab.dataset.tab).hidden =
+
                         tab !== button;
                 });
         };
     });
 
 // =====================================================
-// CYCLE BUTTON EVENTS
+// MODE BUTTONS
+// =====================================================
+
+document.querySelectorAll("[data-mode]")
+    .forEach(button => {
+
+        button.onclick = () => {
+
+            if (button.disabled)
+                return;
+
+            selectMode(
+                button.dataset.mode
+            );
+        };
+    });
+
+// =====================================================
+// CYCLE BUTTONS
 // =====================================================
 
 document.querySelectorAll("[data-cycle]")
@@ -1433,13 +2709,11 @@ document.querySelectorAll("[data-cycle]")
             selectCycle(
                 button.dataset.cycle
             );
-
-            render();
         };
     });
 
 // =====================================================
-// CONTROL BUTTON EVENTS
+// APPLIANCE CONTROL BUTTONS
 // =====================================================
 
 $("refresh").onclick = sync;
@@ -1447,11 +2721,15 @@ $("refresh").onclick = sync;
 $("start").onclick = () => {
 
     if (
+
         $("start").disabled ||
+
         !washer
+
     ) return;
 
     const action =
+
         washer.status === "WASHING"
 
         ? "PAUSE"
@@ -1477,27 +2755,45 @@ $("cancel").onclick = () => {
 // START FRESH OS
 // =====================================================
 
+updateSelectionButtons();
+
+updateStages();
+
 controls();
 
 sync();
 
 setInterval(
+
     sync,
+
     POLL_INTERVAL
 );
+
+// Local display refresh.
+// Does not send additional HTTP requests.
 
 setInterval(() => {
 
     if (
+
         pending &&
+
         Date.now() > pending.deadline
+
     ) {
 
         checkCommand();
+
         render();
     }
 
     updateClock();
+
+    updateStatus();
+
+    updateHabi();
+
     controls();
 
 }, 1000);
